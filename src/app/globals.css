@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ───────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  @apply bg-white text-noir font-sans antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  @apply bg-gold/30 text-noir;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f1e8;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #a8862a);
+  border-radius: 99px;
+  border: 2px solid #f7f1e8;
+}
+
+/* ── Componentes utilitários ────────────────────────────── */
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  .glass {
+    @apply border border-white/50 bg-white/70 backdrop-blur-xl;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-noir/60 backdrop-blur-xl;
+  }
+
+  .gold-text {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .gold-text-animate {
+    @apply gold-text animate-shimmer;
+  }
+
+  .overline-luxe {
+    @apply font-poppins text-[11px] font-medium uppercase tracking-luxe text-gold-dark;
+  }
+
+  .headline-serif {
+    @apply font-serif text-3xl leading-tight text-noir sm:text-4xl lg:text-5xl;
+  }
+
+  .gold-divider {
+    @apply mx-auto h-px w-16 bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+
+  .input-luxe {
+    @apply w-full rounded-xl border border-noir/10 bg-white px-4 py-3 text-sm text-noir
+      placeholder:text-noir/35 outline-none transition-all duration-300
+      focus:border-gold focus:ring-4 focus:ring-gold/15;
+  }
+
+  .label-luxe {
+    @apply mb-1.5 block font-poppins text-[11px] font-medium uppercase tracking-[0.18em] text-noir/60;
+  }
+
+  .card-luxe {
+    @apply rounded-2xl border border-noir/5 bg-white shadow-luxe-sm transition-all duration-500;
+  }
+
+  .card-luxe:hover {
+    @apply -translate-y-1 shadow-luxe;
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* ── Efeitos especiais ──────────────────────────────────── */
+.gold-glow-bg {
+  background:
+    radial-gradient(600px 300px at 20% 10%, rgba(212, 175, 55, 0.14), transparent 60%),
+    radial-gradient(500px 260px at 85% 30%, rgba(212, 175, 55, 0.1), transparent 60%);
+}
+
+.fabric-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(212, 175, 55, 0.05) 0px,
+    rgba(212, 175, 55, 0.05) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.dark-section-glow {
+  background:
+    radial-gradient(800px 420px at 50% 0%, rgba(212, 175, 55, 0.13), transparent 65%),
+    #1a1a1a;
+}
